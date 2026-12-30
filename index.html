@@ -1628,10 +1628,10 @@ img, video, iframe, canvas {
       <a href="#inicio" class="active" data-view="home" title="Início" onclick="showHomeView(event)"><span class="nav-icon">⌂</span><span class="nav-label">Início</span></a>
 
       <div class="sidebar-nav-group" aria-label="Biblioteca e coleções">
-        <a href="#catalogo" data-view="library" title="Minha Coleção" onclick="showLibraryView(event)"><span class="nav-icon">▤</span><span class="nav-label">Minha Coleção</span></a>
+        <a href="#catalogo" data-view="library" title="Biblioteca" onclick="showLibraryView(event)"><span class="nav-icon">▤</span><span class="nav-label">Biblioteca</span></a>
         <a href="#topicos" data-topic="want" title="Quero assistir" onclick="openTopicView('want', event)"><span class="nav-icon">◷</span><span class="nav-label">Quero assistir</span></a>
-        <a href="#topicos" data-topic="films" title="Filmes da minha coleção" onclick="openTopicView('films', event)"><span class="nav-icon">▣</span><span class="nav-label">Filmes da minha coleção</span></a>
-        <a href="#topicos" data-topic="series" title="Minhas séries" onclick="openTopicView('series', event)"><span class="nav-icon">▤</span><span class="nav-label">Minhas séries</span></a>
+        <a href="#topicos" data-topic="films" title="Filmes" onclick="openTopicView('films', event)"><span class="nav-icon">▣</span><span class="nav-label">Filmes</span></a>
+        <a href="#topicos" data-topic="series" title="Séries" onclick="openTopicView('series', event)"><span class="nav-icon">▤</span><span class="nav-label">Séries</span></a>
         <a href="#topicos" data-topic="watching" title="Continue assistindo" onclick="openTopicView('watching', event)"><span class="nav-icon">▶</span><span class="nav-label">Continue assistindo</span></a>
         <a href="#topicos" data-topic="favorites" title="Meus favoritos" onclick="openTopicView('favorites', event)"><span class="nav-icon">♡</span><span class="nav-label">Meus favoritos</span></a>
       </div>
@@ -1701,7 +1701,7 @@ img, video, iframe, canvas {
 
       <section class="section" id="filmes">
         <div class="section-title">
-          <h2>Filmes da minha coleção</h2>
+          <h2>Filmes</h2>
           <a href="#topicos" onclick="openTopicView('films', event)">VER TODOS →</a>
         </div>
         <div class="cards" id="films"></div>
@@ -1709,7 +1709,7 @@ img, video, iframe, canvas {
 
       <section class="section" id="series">
         <div class="section-title">
-          <h2>Minhas séries</h2>
+          <h2>Séries</h2>
           <a href="#topicos" onclick="openTopicView('series', event)">VER TODAS →</a>
         </div>
         <div class="cards" id="seriesCards"></div>
@@ -2141,12 +2141,12 @@ function openTopicView(topic, event) {
       items: items.filter(item => item.status === "Quero assistir")
     },
     films: {
-      title: "Filmes da minha coleção",
+      title: "Filmes",
       description: "Todos os filmes cadastrados na sua cinemateca.",
       items: items.filter(item => item.type === "Filme")
     },
     series: {
-      title: "Minhas séries",
+      title: "Séries",
       description: "Todas as séries cadastradas na sua cinemateca.",
       items: items.filter(item => item.type === "Série")
     },
@@ -2825,8 +2825,8 @@ function render() {
     const topicKey = {
       "Continue assistindo": "watching",
       "Quero assistir": "want",
-      "Filmes da minha coleção": "films",
-      "Minhas séries": "series",
+      "Filmes": "films",
+      "Séries": "series",
       "Meus favoritos": "favorites"
     }[activeTopicTitle];
     if (topicKey) openTopicView(topicKey);
