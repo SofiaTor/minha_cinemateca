@@ -369,6 +369,46 @@ main {
 @media(max-width:1050px) { .statistics-summary { grid-template-columns:repeat(3,minmax(0,1fr)); } .statistics-feature-grid { grid-template-columns:1fr 1fr; } .statistics-feature-grid .statistics-panel:last-child { grid-column:1/-1; } .statistics-detail-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:700px) { .statistics-heading { align-items:flex-start; flex-direction:column; } .statistics-summary { grid-template-columns:repeat(2,minmax(0,1fr)); } .statistics-feature-grid,.statistics-detail-grid { grid-template-columns:1fr; } .statistics-feature-grid .statistics-panel:last-child { grid-column:auto; } .genre-chart-layout { grid-template-columns:120px 1fr; } .statistic-card { padding:13px; } .statistic-card strong { font-size:25px; } }
 
+
+/* Banner editorial — Seu acervo em perspectiva */
+.statistics-editorial {
+  position:relative; display:flex; align-items:center; justify-content:space-between;
+  gap:20px; min-height:145px; padding:25px 30px; margin:0 0 18px;
+  overflow:hidden; background:linear-gradient(120deg,#2D120D,#54221F,#940400);
+  border-radius:17px; box-shadow:0 5px 18px rgba(20,15,15,.10);
+}
+.statistics-editorial-copy { position:relative; z-index:1; max-width:680px; }
+.statistics-editorial-kicker { color:#D9B9A9; font-size:10px; font-weight:800; letter-spacing:2px; }
+.statistics-editorial-copy h3 { margin:10px 0 7px; color:#FFF8E6; font-family:Georgia,serif; font-size:clamp(22px,3vw,31px); }
+.statistics-editorial-copy p { margin:0; color:#E0D5CE; font-size:12px; line-height:1.6; }
+.statistics-editorial-mark {
+  position:relative; display:grid; place-items:center; width:82px; height:82px;
+  flex-shrink:0; border:1px solid rgba(255,248,230,.28); border-radius:50%; color:#FFF8E6;
+}
+.statistics-editorial-mark span { font-family:Georgia,serif; font-size:23px; font-weight:bold; }
+.statistics-editorial-mark i { position:absolute; top:2px; right:2px; color:#D7A59A; font-style:normal; }
+
+/* Filtro anual e gráfico de Sua jornada */
+.journey-year-filter { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:10px; white-space:nowrap; }
+.journey-year-filter select {
+  max-width:90px; padding:6px 9px; border:1px solid #E5D9D6;
+  border-radius:7px; background:#FFF; color:var(--graphite); font-size:11px; cursor:pointer;
+}
+.statistics-note { margin:10px 0 0; color:var(--muted); font-size:10px; line-height:1.5; }
+.monthly-chart { min-height:150px; display:flex; align-items:flex-end; gap:7px; padding:12px 2px 0; border-bottom:1px solid #eee; }
+.monthly-column { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; height:135px; }
+.monthly-bar-track { height:105px; width:100%; display:flex; align-items:flex-end; justify-content:center; }
+.monthly-bar { width:min(70%,24px); min-height:3px; border-radius:7px 7px 2px 2px; background:linear-gradient(180deg,#c85a62,#762a3a); transition:height .3s ease; }
+.monthly-column strong { font-size:9px; color:var(--graphite); }
+.monthly-column span { font-size:9px; color:var(--muted); }
+@media(max-width:700px) {
+  .statistics-editorial { padding:20px; }
+  .statistics-editorial-mark { width:60px; height:60px; }
+  .monthly-chart { gap:3px; }
+  .monthly-column span { font-size:8px; }
+  .journey-year-filter { font-size:9px; }
+}
+
 .section { margin: 34px 0; }
 
 .section-title {
@@ -684,6 +724,7 @@ footer {
   .catalog-controls select { max-width: none; }
 }
 
+
 /* AUTENTICAÇÃO E ESTADO DA CONEXÃO */
 .auth-screen {
   position: fixed;
@@ -716,6 +757,7 @@ footer {
 .connection-bar button { padding:8px 12px; border-radius:18px; background:#2D120D; color:#FFF8E6; font-weight:600; }
 .app-shell.auth-hidden, footer.auth-hidden, #modal.auth-hidden { display:none !important; }
 @media(max-width:600px) { .auth-card { padding:23px; } }
+
 
 /* CARTÕES CINEMATOGRÁFICOS */
 .cards { grid-template-columns: repeat(auto-fit, minmax(280px, 350px)); justify-content: start; align-items: stretch; gap: 22px; }
@@ -754,6 +796,7 @@ footer {
   .cards { grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); }
 }
 
+
 /* Classificação indicativa: cores de referência */
 #contentRating.rating-L, #contentRating option[value="L"] { background-color: #26963B; color: #FFFFFF; }
 #contentRating.rating-6, #contentRating option[value="6"] { background-color: #BFCFDE; color: #0B0B0B; }
@@ -783,6 +826,7 @@ footer {
 .classification-number.age-14 { background: #F36A0C; color: #FFFFFF; }
 .classification-number.age-16 { background: #E40020; color: #FFFFFF; }
 .classification-number.age-18 { background: #0B0B0B; color: #FFFFFF; }
+
 
 /* Seções de coleção em carrossel horizontal */
 .section-title {
@@ -851,6 +895,9 @@ footer {
     height: 34px;
   }
 }
+
+
+
 
 /* Menu lateral organizado em grupos */
 .sidebar nav{gap:9px;}
@@ -954,6 +1001,8 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
 }
 @media(max-width:390px){.cards.catalog-grid{grid-template-columns:1fr 1fr;gap:9px}.details-fields{grid-template-columns:1fr 1fr;gap:0 10px}.editorial-poster-art{aspect-ratio:2/2.7}}
 
+
+
 /* IDENTIDADE CINEMA EDITORIAL — LOGIN E INÍCIO */
 .auth-screen{
   justify-content:flex-start;
@@ -1027,95 +1076,6 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
  .hero:after{right:12px;bottom:10px;font-size:8px;}
  .hero-content{padding:25px 22px 38px;}
  .hero h1{font-size:clamp(35px,10vw,48px);}
-}
-
-/* BANNER — SEU ACERVO EM PERSPECTIVA */
-
-.statistics-editorial {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    min-height: 145px;
-    padding: 25px 30px;
-    margin: 0 0 18px;
-    overflow: hidden;
-
-    background: linear-gradient(
-        120deg,
-        #2D120D,
-        #54221F,
-        #940400
-    );
-
-    border-radius: 17px;
-    box-shadow: 0 5px 18px rgba(20,15,15,.10);
-}
-
-.statistics-editorial-copy {
-    position: relative;
-    z-index: 1;
-    max-width: 680px;
-}
-
-.statistics-editorial-kicker {
-    color: #D9B9A9;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.statistics-editorial-copy h3 {
-    margin: 10px 0 7px;
-    color: #FFF8E6;
-    font-family: Georgia, serif;
-    font-size: clamp(22px, 3vw, 31px);
-}
-
-.statistics-editorial-copy p {
-    margin: 0;
-    color: #E0D5CE;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.statistics-editorial-mark {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 82px;
-    height: 82px;
-    flex-shrink: 0;
-
-    border: 1px solid rgba(255,248,230,.28);
-    border-radius: 50%;
-    color: #FFF8E6;
-}
-
-.statistics-editorial-mark span {
-    font-family: Georgia, serif;
-    font-size: 23px;
-    font-weight: bold;
-}
-
-.statistics-editorial-mark i {
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    color: #D7A59A;
-    font-style: normal;
-}
-
-@media (max-width: 700px) {
-    .statistics-editorial {
-        padding: 20px;
-    }
-
-    .statistics-editorial-mark {
-        width: 60px;
-        height: 60px;
-    }
 }
 
 </style>
@@ -1269,8 +1229,8 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
         </div>
         
         <!-- BANNER: SEU ACERVO EM PERSPECTIVA -->
-        <div class="statistics-editorial">
-          <div class="statistics-editorial-copy">
+<div class="statistics-editorial">
+    <div class="statistics-editorial-copy">
 
         <span class="statistics-editorial-kicker">
             SEU ACERVO EM PERSPECTIVA
@@ -1312,8 +1272,15 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
             <div id="countryStatistics" class="statistics-bars"></div>
           </article>
           <article class="statistics-panel">
-            <div class="statistics-panel-heading"><h3>⌁ Sua jornada</h3><span>Últimos 12 meses</span></div>
+            <div class="statistics-panel-heading">
+              <h3>⌁ Sua jornada</h3>
+              <label class="journey-year-filter">
+                Ano de cadastro
+                <select id="journeyYearFilter" aria-label="Selecionar ano de cadastro"></select>
+              </label>
+            </div>
             <div id="monthlyStatistics" class="monthly-chart"></div>
+            <p class="statistics-note">Títulos concluídos, distribuídos pelos meses em que foram assistidos.</p>
           </article>
         </div>
 
@@ -1748,7 +1715,7 @@ async function loadItems() {
   }
 
   items = (data || []).map(row => ({
-    id: row.id, title: row.title, type: row.type, genre: row.genre || "",
+    id: row.id, title: row.title, type: row.type, createdAt: row.created_at || "", genre: row.genre || "",
     cover: row.cover || "", platform: row.platform || "", country: row.country || "",
     episodeDuration: row.episode_duration ?? "", contentRating: row.content_rating || "NI",
     rating: row.rating ?? "", status: row.status || "Quero assistir", date: row.watched_date || "",
@@ -2157,35 +2124,87 @@ function renderPlatformTiles() {
   });
 }
 
+function getRegistrationYear(item) {
+  if (!item.createdAt) return "";
+  const date = new Date(item.createdAt);
+  return Number.isNaN(date.getTime()) ? "" : String(date.getFullYear());
+}
+
 function renderMonthlyChart() {
   const container = document.getElementById("monthlyStatistics");
-  if (!container) return;
-  container.innerHTML = "";
-  const now = new Date();
-  const months = [];
-  for (let offset = 11; offset >= 0; offset--) {
-    const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
-    months.push({ key: `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}`, label: date.toLocaleDateString("pt-BR",{month:"short"}).replace(".",""), count: 0 });
+  const yearSelect = document.getElementById("journeyYearFilter");
+  if (!container || !yearSelect) return;
+
+  const years = [...new Set(items.map(getRegistrationYear).filter(Boolean))]
+    .sort((a, b) => Number(b) - Number(a));
+  const previousYear = yearSelect.value;
+
+  yearSelect.innerHTML = "";
+
+  if (!years.length) {
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "—";
+    yearSelect.appendChild(option);
+    yearSelect.disabled = true;
+    container.innerHTML = '<p class="statistics-empty">Cadastre títulos para acompanhar sua jornada por ano.</p>';
+    return;
   }
-  items.forEach(item => {
-    if (!["Concluído","Concluída"].includes(item.status) || !item.date) return;
-    const date = new Date(item.date + "T12:00:00");
-    if (Number.isNaN(date.getTime())) return;
-    const key = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}`;
-    const month = months.find(m => m.key === key);
-    if (month) month.count++;
+
+  yearSelect.disabled = false;
+  years.forEach(year => {
+    const option = document.createElement("option");
+    option.value = year;
+    option.textContent = year;
+    yearSelect.appendChild(option);
   });
-  const max = Math.max(1,...months.map(m => m.count));
+
+  yearSelect.value = years.includes(previousYear) ? previousYear : years[0];
+  const selectedYear = yearSelect.value;
+
+  // Seleciona os títulos cadastrados no ano escolhido.
+  const registeredInYear = items.filter(item =>
+    getRegistrationYear(item) === selectedYear
+  );
+
+  // Distribui os títulos concluídos pelos meses da data em que foram assistidos.
+  const months = Array.from({ length: 12 }, (_, index) => ({
+    label: new Date(Number(selectedYear), index, 1)
+      .toLocaleDateString("pt-BR", { month: "short" }).replace(".", ""),
+    count: 0
+  }));
+
+  registeredInYear.forEach(item => {
+    if (!["Concluído", "Concluída"].includes(item.status) || !item.date) return;
+    const watchedDate = new Date(item.date + "T12:00:00");
+    if (Number.isNaN(watchedDate.getTime())) return;
+    months[watchedDate.getMonth()].count++;
+  });
+
+  container.innerHTML = "";
+  const max = Math.max(1, ...months.map(month => month.count));
+
   months.forEach(month => {
-    const column = document.createElement("div"); column.className = "monthly-column";
-    const track = document.createElement("div"); track.className = "monthly-bar-track";
-    const bar = document.createElement("div"); bar.className = "monthly-bar";
+    const column = document.createElement("div");
+    column.className = "monthly-column";
+
+    const track = document.createElement("div");
+    track.className = "monthly-bar-track";
+
+    const bar = document.createElement("div");
+    bar.className = "monthly-bar";
     bar.style.height = `${Math.max(3, month.count / max * 100)}%`;
-    bar.title = `${month.count} título(s)`;
+    bar.title = `${month.count} título(s) concluído(s) em ${month.label}/${selectedYear}`;
+
+    const value = document.createElement("strong");
+    value.textContent = month.count || "";
+
+    const label = document.createElement("span");
+    label.textContent = month.label;
+
     track.appendChild(bar);
-    const value = document.createElement("strong"); value.textContent = month.count || "";
-    const label = document.createElement("span"); label.textContent = month.label;
-    column.append(track,value,label); container.appendChild(column);
+    column.append(track, value, label);
+    container.appendChild(column);
   });
 }
 
@@ -2201,6 +2220,10 @@ function renderStatistics() {
   setText("statFavorites", items.filter(i => i.favorite).length);
   setText("statWatched", watched);
   setText("statUnwatched", items.length - watched);
+  const editorialInsight = document.getElementById("statisticsEditorialInsight");
+  if (editorialInsight) {
+    editorialInsight.textContent = `Você já concluiu ${watched} de ${items.length} título(s) do seu acervo. Continue registrando cada história assistida.`;
+  }
   setText("statAverage", ratings.length ? (ratings.reduce((a,b) => a+b,0) / ratings.length).toFixed(1).replace(".", ",") : "—");
 
   renderGenreDonut();
@@ -2282,7 +2305,7 @@ function render() {
       "Continue assistindo": "watching",
       "Quero assistir": "want",
       "Filmes": "films",
-      "Séries": "series",
+      "séries": "series",
       "Meus favoritos": "favorites"
     }[activeTopicTitle];
     if (topicKey) openTopicView(topicKey);
@@ -2335,6 +2358,12 @@ document.getElementById("settingsLogoutButton")?.addEventListener("click", () =>
 });
 
 document.addEventListener("keydown", event => { if (event.key === "Escape") closeTitleDetails(); });
+
+document.addEventListener("change", event => {
+  if (event.target && event.target.id === "journeyYearFilter") {
+    renderMonthlyChart();
+  }
+});
 </script>
 
 </body>
