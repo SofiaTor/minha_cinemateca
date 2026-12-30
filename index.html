@@ -34,7 +34,7 @@ button { cursor: pointer; border: 0; font-family: inherit; }
 .app-shell { min-height: 100vh; }
 
 .sidebar {
-  width: 76px;
+  width: 228px;
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 30;
@@ -42,9 +42,10 @@ button { cursor: pointer; border: 0; font-family: inherit; }
   color: white;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 20px 9px;
+  align-items: stretch;
+  padding: 22px 14px;
   gap: 28px;
+  overflow-y: auto;
 }
 
 .sidebar-logo {
@@ -62,21 +63,38 @@ button { cursor: pointer; border: 0; font-family: inherit; }
 .sidebar nav {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   width: 100%;
-  gap: 12px;
+  gap: 7px;
 }
 
 .sidebar nav a {
-  width: 46px;
-  height: 44px;
-  display: grid;
-  place-items: center;
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 9px 12px;
   color: #BFCFDE;
   text-decoration: none;
-  border-radius: 13px;
-  font-size: 19px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
   transition: .2s;
+}
+
+.sidebar nav a .nav-icon {
+  width: 22px;
+  flex: 0 0 22px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+.sidebar nav a .nav-label {
+  display: block;
+  line-height: 1.25;
+  text-align: left;
 }
 
 .sidebar nav a:hover,
@@ -91,8 +109,8 @@ button { cursor: pointer; border: 0; font-family: inherit; }
 }
 
 .main-content {
-  width: calc(100% - 76px);
-  margin-left: 76px;
+  width: calc(100% - 228px);
+  margin-left: 228px;
   padding: 24px clamp(18px, 3vw, 48px);
 }
 
@@ -268,6 +286,88 @@ main {
 @media (max-width: 600px) {
   .library-heading { align-items: flex-start; flex-direction: column; }
 }
+
+/* Telas independentes: coleção, tópicos, favoritos, estatísticas e configurações */
+#topicos, #estatisticas, #configuracoes { display:none; }
+/* Favoritos também aparece como seção resumida na página inicial. */
+#favoritos { display:block; }
+.app-shell.topic-view main > section:not(#topicos) { display:none; }
+.app-shell.topic-view #topicos { display:block; min-height:calc(100vh - 150px); margin-top:10px; }
+.topic-page-meta { margin:8px 0 16px; color:var(--muted); font-size:12px; font-weight:700; }
+.topic-empty { padding:28px 16px; text-align:center; color:var(--muted); background:#fff; border:1px dashed var(--border); border-radius:14px; }
+.app-shell.favorites-view main > section:not(#favoritos) { display:none; }
+.app-shell.favorites-view main > section:not(#favoritos) { display:none; }
+.app-shell.favorites-view #favoritos { display:block; min-height:calc(100vh - 150px); margin-top:10px; }
+.app-shell.settings-view main > section:not(#configuracoes) { display:none; }
+.app-shell.settings-view #configuracoes { display:block; min-height:calc(100vh - 150px); margin-top:10px; }
+.settings-panel { max-width:760px; background:#fff; border:1px solid var(--border); border-radius:16px; padding:22px; box-shadow:var(--shadow); }
+.settings-panel p { color:var(--muted); line-height:1.6; }
+.settings-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+.settings-actions button { padding:11px 17px; border-radius:22px; font-weight:700; }
+.settings-account { padding:14px; border-radius:12px; background:#f6f4f2; overflow-wrap:anywhere; }
+
+/* Tela independente de estatísticas — visual de dashboard */
+#estatisticas { display:none; }
+.app-shell.statistics-view main > section:not(#estatisticas) { display:none; }
+.app-shell.statistics-view #estatisticas { display:block; min-height:calc(100vh - 150px); margin-top:10px; }
+.statistics-dashboard { color:var(--text); }
+.statistics-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin:8px 0 20px; }
+.statistics-heading h2 { margin:5px 0 4px; font-family:Georgia,serif; font-size:clamp(25px,3vw,34px); color:var(--graphite); }
+.statistics-heading p { margin:0; color:var(--muted); font-size:13px; }
+.statistics-eyebrow { color:var(--red); font-size:10px; font-weight:800; letter-spacing:1.1px; }
+.statistics-summary { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:11px; margin:18px 0 15px; }
+.statistic-card, .statistics-panel { background:#fff; border:1px solid var(--border); border-radius:17px; padding:17px; box-shadow:0 5px 18px rgba(20,15,15,.045); min-width:0; }
+.statistic-card { min-height:112px; }
+.statistic-card span { display:block; color:var(--muted); font-size:9px; font-weight:800; letter-spacing:.45px; }
+.statistic-card strong { display:block; margin:8px 0 2px; color:var(--graphite); font-family:Georgia,serif; font-size:29px; line-height:1.1; }
+.statistic-card small { color:var(--muted); font-size:10px; }
+.statistic-card.stat-total { background:linear-gradient(135deg,#29202a,#4a2027); border-color:#4a2027; }
+.statistic-card.stat-total span,.statistic-card.stat-total small { color:#f2dfe1; }
+.statistic-card.stat-total strong { color:#fff; }
+.statistics-feature-grid { display:grid; grid-template-columns:1.15fr 1fr 1.15fr; gap:13px; align-items:stretch; }
+.statistics-detail-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; margin-top:13px; align-items:stretch; }
+.statistics-panel { padding:17px; }
+.statistics-panel-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:15px; }
+.statistics-panel h3 { margin:0; font-size:14px; color:var(--graphite); }
+.statistics-panel-heading > span { color:var(--muted); font-size:9px; text-align:right; }
+.statistics-bars { display:grid; gap:11px; }
+.statistics-row { display:grid; grid-template-columns:minmax(65px,.9fr) minmax(40px,1.5fr) 30px; align-items:center; gap:8px; font-size:10px; }
+.statistics-row-label { overflow-wrap:anywhere; color:#39343a; }
+.statistics-track { height:8px; overflow:hidden; border-radius:20px; background:#eee9e9; }
+.statistics-fill { height:100%; border-radius:20px; background:linear-gradient(90deg,#762a3a,#bd4853); }
+.statistics-count { text-align:right; font-weight:800; color:var(--graphite); font-variant-numeric:tabular-nums; }
+.statistics-empty,.statistics-note { color:var(--muted); font-size:11px; line-height:1.5; }
+.statistics-note { margin:12px 0 0; }
+.genre-chart-layout { display:grid; grid-template-columns:minmax(110px,.9fr) minmax(0,1.2fr); align-items:center; gap:14px; }
+.genre-donut { width:min(100%,168px); aspect-ratio:1; border-radius:50%; background:#e9e5e5; position:relative; display:grid; place-items:center; margin:auto; }
+.genre-donut::after { content:""; position:absolute; width:62%; height:62%; border-radius:50%; background:#fff; }
+.genre-donut-center { z-index:1; display:flex; flex-direction:column; align-items:center; }
+.genre-donut-center strong { font-family:Georgia,serif; font-size:26px; color:var(--graphite); }
+.genre-donut-center span { color:var(--muted); font-size:10px; }
+.genre-legend { gap:8px; }
+.genre-legend .statistics-row { grid-template-columns:minmax(55px,1fr) 22px; gap:6px; }
+.genre-legend .statistics-track { display:none; }
+.genre-legend .statistics-count { font-size:10px; }
+.platform-statistics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.platform-tile { padding:12px 8px; border:1px solid #eee9e9; border-radius:12px; text-align:center; background:#fcfbfa; }
+.platform-tile strong { display:block; font-size:20px; color:var(--red); font-family:Georgia,serif; }
+.platform-tile span { display:block; margin-top:4px; color:var(--muted); font-size:10px; overflow-wrap:anywhere; }
+.rating-overview { display:flex; align-items:baseline; gap:8px; padding:2px 0 14px; }
+.rating-overview strong { font-family:Georgia,serif; font-size:38px; color:var(--graphite); }
+.rating-overview span { color:var(--muted); font-size:10px; }
+.recent-statistics-list { display:grid; gap:9px; }
+.recent-statistic-item { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #f0eded; font-size:11px; }
+.recent-statistic-item:last-child { border-bottom:0; }
+.recent-statistic-item strong { font-size:11px; color:var(--graphite); font-weight:650; }
+.recent-statistic-item span { flex:none; color:var(--muted); font-size:9px; }
+.monthly-chart { min-height:150px; display:flex; align-items:flex-end; gap:7px; padding:12px 2px 0; border-bottom:1px solid #eee; }
+.monthly-column { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; height:135px; }
+.monthly-bar-track { height:105px; width:100%; display:flex; align-items:flex-end; justify-content:center; }
+.monthly-bar { width:min(70%,24px); min-height:3px; border-radius:7px 7px 2px 2px; background:linear-gradient(180deg,#c85a62,#762a3a); }
+.monthly-column strong { font-size:9px; color:var(--graphite); }
+.monthly-column span { font-size:9px; color:var(--muted); }
+@media(max-width:1050px) { .statistics-summary { grid-template-columns:repeat(3,minmax(0,1fr)); } .statistics-feature-grid { grid-template-columns:1fr 1fr; } .statistics-feature-grid .statistics-panel:last-child { grid-column:1/-1; } .statistics-detail-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:700px) { .statistics-heading { align-items:flex-start; flex-direction:column; } .statistics-summary { grid-template-columns:repeat(2,minmax(0,1fr)); } .statistics-feature-grid,.statistics-detail-grid { grid-template-columns:1fr; } .statistics-feature-grid .statistics-panel:last-child { grid-column:auto; } .genre-chart-layout { grid-template-columns:120px 1fr; } .statistic-card { padding:13px; } .statistic-card strong { font-size:25px; } }
 
 .section { margin: 34px 0; }
 
@@ -547,15 +647,20 @@ footer {
 
 @media (max-width: 760px) {
   .sidebar {
-    width: 58px;
-    padding: 15px 5px;
+    width: 190px;
+    padding: 14px 9px;
+    gap: 18px;
   }
 
-  .sidebar nav a { width: 42px; }
+  .sidebar nav a {
+    min-height: 39px;
+    padding: 8px 9px;
+    font-size: 12px;
+  }
 
   .main-content {
-    width: calc(100% - 58px);
-    margin-left: 58px;
+    width: calc(100% - 190px);
+    margin-left: 190px;
     padding: 16px;
   }
 
@@ -777,12 +882,15 @@ footer {
   <aside class="sidebar">
     <div class="sidebar-logo">▶</div>
     <nav aria-label="Navegação principal">
-      <a href="#inicio" class="active" data-view="home" title="Início" onclick="showHomeView()">⌂</a>
-      <a href="#series" data-view="series" title="Séries" onclick="showHomeView('series')">▤</a>
-      <a href="#filmes" data-view="films" title="Filmes" onclick="showHomeView('films')">▣</a>
-      <a href="#favoritos" data-view="favorites" title="Favoritos" onclick="showHomeView('favorites')">♡</a>
-      <div class="sidebar-divider"></div>
-      <a href="#catalogo" data-view="library" title="Biblioteca completa" onclick="showLibraryView(event)">⌕</a>
+      <a href="#inicio" class="active" data-view="home" title="Início" onclick="showHomeView(event)"><span class="nav-icon">⌂</span><span class="nav-label">Início</span></a>
+      <a href="#catalogo" data-view="library" title="Minha Coleção" onclick="showLibraryView(event)"><span class="nav-icon">▤</span><span class="nav-label">Minha Coleção</span></a>
+      <a href="#topicos" data-topic="want" title="Quero assistir" onclick="openTopicView('want', event)"><span class="nav-icon">◷</span><span class="nav-label">Quero assistir</span></a>
+      <a href="#topicos" data-topic="films" title="Filmes da minha coleção" onclick="openTopicView('films', event)"><span class="nav-icon">▣</span><span class="nav-label">Filmes da minha coleção</span></a>
+      <a href="#topicos" data-topic="series" title="Minhas séries" onclick="openTopicView('series', event)"><span class="nav-icon">▤</span><span class="nav-label">Minhas séries</span></a>
+      <a href="#topicos" data-topic="watching" title="Continue assistindo" onclick="openTopicView('watching', event)"><span class="nav-icon">▶</span><span class="nav-label">Continue assistindo</span></a>
+      <a href="#topicos" data-topic="favorites" title="Meus favoritos" onclick="openTopicView('favorites', event)"><span class="nav-icon">♡</span><span class="nav-label">Meus favoritos</span></a>
+      <a href="#estatisticas" data-view="statistics" title="Estatísticas" onclick="showStatisticsView(event)"><span class="nav-icon">▥</span><span class="nav-label">Estatísticas</span></a>
+      <a href="#configuracoes" data-view="settings" title="Configurações" onclick="showSettingsView(event)"><span class="nav-icon">⚙</span><span class="nav-label">Configurações</span></a>
     </nav>
   </aside>
 
@@ -822,26 +930,12 @@ footer {
         </div>
       </section>
 
-      <section class="stats">
-        <div class="stat">
-          <span>TÍTULOS CADASTRADOS</span>
-          <strong id="total">0</strong>
-        </div>
 
-        <div class="stat">
-          <span>FILMES</span>
-          <strong id="totalFilms">0</strong>
-        </div>
-
-        <div class="stat">
-          <span>SÉRIES</span>
-          <strong id="totalSeries">0</strong>
-        </div>
-      </section>
 
       <section class="section" id="continue">
         <div class="section-title">
           <h2>Continue assistindo</h2>
+          <a href="#topicos" onclick="openTopicView('watching', event)">VER TODOS →</a>
         </div>
         <div class="cards" id="watching"></div>
       </section>
@@ -849,6 +943,7 @@ footer {
       <section class="section" id="quero-assistir">
         <div class="section-title">
           <h2>Quero assistir</h2>
+          <a href="#topicos" onclick="openTopicView('want', event)">VER TODOS →</a>
         </div>
         <div class="cards" id="wantToWatch"></div>
       </section>
@@ -856,7 +951,7 @@ footer {
       <section class="section" id="filmes">
         <div class="section-title">
           <h2>Filmes da minha coleção</h2>
-          <a onclick="filterType('Filme')">VER TODOS →</a>
+          <a href="#topicos" onclick="openTopicView('films', event)">VER TODOS →</a>
         </div>
         <div class="cards" id="films"></div>
       </section>
@@ -864,7 +959,7 @@ footer {
       <section class="section" id="series">
         <div class="section-title">
           <h2>Minhas séries</h2>
-          <a onclick="filterType('Série')">VER TODAS →</a>
+          <a href="#topicos" onclick="openTopicView('series', event)">VER TODAS →</a>
         </div>
         <div class="cards" id="seriesCards"></div>
       </section>
@@ -872,8 +967,91 @@ footer {
       <section class="section" id="favoritos">
         <div class="section-title">
           <h2>Meus favoritos ♥</h2>
+          <a href="#topicos" onclick="openTopicView('favorites', event)">VER TODOS →</a>
         </div>
         <div class="cards" id="favorites"></div>
+      </section>
+
+      <section class="section topic-library-view" id="topicos">
+        <div class="section-title">
+          <div class="library-heading">
+            <div>
+              <span class="statistics-eyebrow">✦ SUA COLEÇÃO</span>
+              <h2 id="topicPageTitle">Minha coleção</h2>
+              <p id="topicPageDescription">Todos os títulos desta categoria.</p>
+            </div>
+            <button type="button" class="back-home-btn" onclick="showHomeView()">← Voltar ao início</button>
+          </div>
+        </div>
+        <div class="topic-page-meta"><span id="topicResultCount">0 títulos</span></div>
+        <div class="cards catalog-grid" id="topicCards"></div>
+        <p class="topic-empty" id="topicEmpty" style="display:none;">Nenhum título encontrado nesta categoria.</p>
+      </section>
+
+      <section class="section statistics-dashboard" id="estatisticas">
+        <div class="statistics-heading">
+          <div>
+            <span class="statistics-eyebrow">✦ VISÃO GERAL DA SUA COLEÇÃO</span>
+            <h2>Detalhes da sua coleção</h2>
+            <p>Conheça melhor seus filmes e séries, com informações e análises da sua cinemateca.</p>
+          </div>
+          <button type="button" class="back-home-btn" onclick="showHomeView()">← Voltar ao início</button>
+        </div>
+
+        <div class="statistics-summary">
+          <article class="statistic-card stat-total"><span>◈ TOTAL DE TÍTULOS</span><strong id="statTotal">0</strong><small>Filmes e séries cadastrados</small></article>
+          <article class="statistic-card"><span>▣ FILMES</span><strong id="statFilms">0</strong><small>Filmes na coleção</small></article>
+          <article class="statistic-card"><span>▤ SÉRIES</span><strong id="statSeries">0</strong><small>Séries na coleção</small></article>
+          <article class="statistic-card"><span>♥ FAVORITOS</span><strong id="statFavorites">0</strong><small>Títulos favoritos</small></article>
+          <article class="statistic-card"><span>✓ ASSISTIDOS</span><strong id="statWatched">0</strong><small>Marcados como concluídos</small></article>
+          <article class="statistic-card"><span>◷ NÃO ASSISTIDOS</span><strong id="statUnwatched">0</strong><small>Em outras etapas</small></article>
+        </div>
+
+        <div class="statistics-feature-grid">
+          <article class="statistics-panel genre-feature">
+            <div class="statistics-panel-heading"><h3>✦ Seus gêneros</h3><span>Distribuição da coleção</span></div>
+            <div class="genre-chart-layout">
+              <div id="genreDonut" class="genre-donut"><div class="genre-donut-center"><strong id="genreTotal">0</strong><span>títulos</span></div></div>
+              <div id="genreStatistics" class="statistics-bars genre-legend"></div>
+            </div>
+          </article>
+          <article class="statistics-panel">
+            <div class="statistics-panel-heading"><h3>◎ Países de origem</h3><span>Por quantidade de títulos</span></div>
+            <div id="countryStatistics" class="statistics-bars"></div>
+          </article>
+          <article class="statistics-panel">
+            <div class="statistics-panel-heading"><h3>⌁ Sua jornada</h3><span>Últimos 12 meses</span></div>
+            <div id="monthlyStatistics" class="monthly-chart"></div>
+          </article>
+        </div>
+
+        <div class="statistics-detail-grid">
+          <article class="statistics-panel">
+            <div class="statistics-panel-heading"><h3>▣ Plataformas de streaming</h3><span>Onde assistir</span></div>
+            <div id="platformStatistics" class="platform-statistics"></div>
+          </article>
+          <article class="statistics-panel">
+            <div class="statistics-panel-heading"><h3>★ Suas avaliações</h3><span>Média pessoal</span></div>
+            <div class="rating-overview"><strong id="statAverage">—</strong><span>de 10 pontos</span></div>
+            <div id="personalRatingStatistics" class="statistics-bars"></div>
+          </article>
+          <article class="statistics-panel recent-panel">
+            <div class="statistics-panel-heading"><h3>◷ Últimos assistidos</h3><span>Por data registrada</span></div>
+            <div id="recentWatchedStatistics" class="recent-statistics-list"></div>
+          </article>
+          <article class="statistics-panel">
+            <div class="statistics-panel-heading"><h3>◉ Status da coleção</h3><span>Etapa dos títulos</span></div>
+            <div id="statusStatistics" class="statistics-bars"></div>
+          </article>
+          <article class="statistics-panel">
+            <div class="statistics-panel-heading"><h3>▤ Séries</h3><span>Andamento e finalizadas</span></div>
+            <div id="seriesStatusStatistics" class="statistics-bars"></div>
+          </article>
+          <article class="statistics-panel">
+            <div class="statistics-panel-heading"><h3>▥ Classificação indicativa</h3><span>Perfil de conteúdo</span></div>
+            <div id="ratingStatistics" class="statistics-bars"></div>
+          </article>
+        </div>
       </section>
 
       <section class="section" id="catalogo">
@@ -940,6 +1118,23 @@ footer {
         <div class="cards" id="allCards"></div>
         <p class="empty" id="empty">Nenhum título encontrado.</p>
 
+      </section>
+
+      <section class="section" id="configuracoes">
+        <div class="section-title">
+          <div class="library-heading">
+            <h2>Configurações</h2>
+            <button type="button" class="back-home-btn" onclick="showHomeView()">← Voltar ao início</button>
+          </div>
+        </div>
+        <div class="settings-panel">
+          <h3>Conta e acesso</h3>
+          <p>Informações da sessão utilizada para acessar sua Minha Cinemateca.</p>
+          <div class="settings-account"><strong>Conta conectada:</strong> <span id="settingsEmail">Verificando...</span></div>
+          <div class="settings-actions">
+            <button type="button" id="settingsLogoutButton">Sair da conta</button>
+          </div>
+        </div>
       </section>
 
     </main>
@@ -1126,16 +1321,99 @@ function setActiveNavigation(target) {
   });
 }
 
+function clearScreenViews() {
+  appShell.classList.remove("library-view", "topic-view", "statistics-view", "favorites-view", "settings-view");
+}
+
+function openTopicView(topic, event) {
+  if (event) event.preventDefault();
+  clearScreenViews();
+  appShell.classList.add("topic-view");
+  document.querySelectorAll(".sidebar nav a").forEach(link => {
+    const active = link.dataset.topic === topic;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+
+  const topics = {
+    watching: {
+      title: "Continue assistindo",
+      description: "Títulos que você começou e ainda está acompanhando.",
+      items: items.filter(item => item.status === "Assistindo")
+    },
+    want: {
+      title: "Quero assistir",
+      description: "Filmes e séries que você ainda deseja assistir.",
+      items: items.filter(item => item.status === "Quero assistir")
+    },
+    films: {
+      title: "Filmes da minha coleção",
+      description: "Todos os filmes cadastrados na sua cinemateca.",
+      items: items.filter(item => item.type === "Filme")
+    },
+    series: {
+      title: "Minhas séries",
+      description: "Todas as séries cadastradas na sua cinemateca.",
+      items: items.filter(item => item.type === "Série")
+    },
+    favorites: {
+      title: "Meus favoritos",
+      description: "Todos os filmes e séries que você marcou como favoritos.",
+      items: items.filter(item => item.favorite)
+    }
+  };
+
+  const selected = topics[topic] || topics.films;
+  document.getElementById("topicPageTitle").textContent = selected.title;
+  document.getElementById("topicPageDescription").textContent = selected.description;
+  document.getElementById("topicResultCount").textContent =
+    selected.items.length + (selected.items.length === 1 ? " título" : " títulos");
+  renderCards("topicCards", selected.items);
+  document.getElementById("topicEmpty").style.display = selected.items.length ? "none" : "block";
+  document.getElementById("topicos").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function showLibraryView(event) {
   if (event) event.preventDefault();
+  clearScreenViews();
   appShell.classList.add("library-view");
   setActiveNavigation("library");
   document.getElementById("catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function showHomeView(target = "home") {
-  appShell.classList.remove("library-view");
-  setActiveNavigation(target);
+function showHomeView(event) {
+  if (event) event.preventDefault();
+  clearScreenViews();
+  setActiveNavigation("home");
+  document.getElementById("inicio").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function showFavoritesView(event) {
+  if (event) event.preventDefault();
+  clearScreenViews();
+  appShell.classList.add("favorites-view");
+  setActiveNavigation("favorites");
+  document.getElementById("favoritos").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function showSettingsView(event) {
+  if (event) event.preventDefault();
+  clearScreenViews();
+  appShell.classList.add("settings-view");
+  setActiveNavigation("settings");
+  const email = currentUser?.email || "Conta não identificada";
+  document.getElementById("settingsEmail").textContent = email;
+  document.getElementById("configuracoes").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function showStatisticsView(event) {
+  if (event) event.preventDefault();
+  clearScreenViews();
+  appShell.classList.add("statistics-view");
+  setActiveNavigation("statistics");
+  renderStatistics();
+  document.getElementById("estatisticas").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 async function loadItems() {
@@ -1478,7 +1756,7 @@ function renderCards(id, list) {
   if (!container) return;
   container.innerHTML = "";
 
-  const isCarousel = id !== "allCards";
+  const isCarousel = id !== "allCards" && id !== "topicCards";
   container.classList.toggle("carousel-track", isCarousel);
   container.classList.toggle("catalog-grid", !isCarousel);
 
@@ -1519,6 +1797,187 @@ function updateCountryFilter() {
   countries.forEach(country => { const option = document.createElement("option"); option.value = country; option.textContent = country; select.appendChild(option); });
   select.value = countries.includes(selected) ? selected : "";
 }
+function getStatisticCounts(field, fallbackLabel = "Não informado") {
+  const counts = new Map();
+  items.forEach(item => {
+    const value = String(item[field] || fallbackLabel).trim() || fallbackLabel;
+    counts.set(value, (counts.get(value) || 0) + 1);
+  });
+  return [...counts.entries()].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"));
+}
+
+function renderStatisticBars(containerId, field, fallbackLabel = "Não informado") {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const entries = getStatisticCounts(field, fallbackLabel);
+  container.innerHTML = "";
+  if (!entries.length) {
+    const empty = document.createElement("p"); empty.className = "statistics-empty"; empty.textContent = "Ainda não há dados para apresentar."; container.appendChild(empty); return;
+  }
+  const max = entries[0][1] || 1;
+  entries.slice(0, 7).forEach(([label,count]) => {
+    const row = document.createElement("div"); row.className = "statistics-row";
+    const name = document.createElement("span"); name.className = "statistics-row-label"; name.textContent = label;
+    const track = document.createElement("div"); track.className = "statistics-track";
+    const fill = document.createElement("div"); fill.className = "statistics-fill"; fill.style.width = ((count / max) * 100) + "%"; track.appendChild(fill);
+    const number = document.createElement("span"); number.className = "statistics-count"; number.textContent = count;
+    row.append(name, track, number); container.appendChild(row);
+  });
+}
+
+function renderGenreDonut() {
+  const entries = getStatisticCounts("genre");
+  const donut = document.getElementById("genreDonut");
+  const legend = document.getElementById("genreStatistics");
+  const total = document.getElementById("genreTotal");
+  if (!donut || !legend || !total) return;
+  total.textContent = items.length;
+  legend.innerHTML = "";
+  if (!entries.length) {
+    donut.style.background = "#e9e5e5";
+    legend.innerHTML = '<p class="statistics-empty">Cadastre títulos para visualizar os gêneros.</p>';
+    return;
+  }
+  const colors = ["#bd3545","#df7b39","#e6b344","#5b9b72","#4786b8","#8061a8","#9a9a9a"];
+  let cursor = 0;
+  const segments = entries.map(([label,count],index) => {
+    const start = cursor;
+    cursor += count / items.length * 100;
+    return `${colors[index % colors.length]} ${start}% ${cursor}%`;
+  });
+  donut.style.background = `conic-gradient(${segments.join(",")})`;
+  entries.slice(0,7).forEach(([label,count],index) => {
+    const row = document.createElement("div"); row.className = "statistics-row";
+    const name = document.createElement("span"); name.className = "statistics-row-label"; name.textContent = label;
+    const number = document.createElement("span"); number.className = "statistics-count"; number.textContent = `${Math.round(count / items.length * 100)}%`;
+    const dot = document.createElement("span");
+    dot.style.cssText = `display:inline-block;width:8px;height:8px;border-radius:50%;background:${colors[index % colors.length]};margin-right:6px`;
+    name.prepend(dot); row.append(name, number); legend.appendChild(row);
+  });
+}
+
+function renderPlatformTiles() {
+  const container = document.getElementById("platformStatistics");
+  if (!container) return;
+  const entries = getStatisticCounts("platform").filter(([label]) => label !== "Não informado").slice(0,6);
+  container.innerHTML = "";
+  if (!entries.length) {
+    container.innerHTML = '<p class="statistics-empty">Ainda não há plataformas informadas.</p>';
+    return;
+  }
+  entries.forEach(([label,count]) => {
+    const tile = document.createElement("div"); tile.className = "platform-tile";
+    const value = document.createElement("strong"); value.textContent = count;
+    const name = document.createElement("span"); name.textContent = label;
+    tile.append(value,name); container.appendChild(tile);
+  });
+}
+
+function renderMonthlyChart() {
+  const container = document.getElementById("monthlyStatistics");
+  if (!container) return;
+  container.innerHTML = "";
+  const now = new Date();
+  const months = [];
+  for (let offset = 11; offset >= 0; offset--) {
+    const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+    months.push({ key: `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}`, label: date.toLocaleDateString("pt-BR",{month:"short"}).replace(".",""), count: 0 });
+  }
+  items.forEach(item => {
+    if (!["Concluído","Concluída"].includes(item.status) || !item.date) return;
+    const date = new Date(item.date + "T12:00:00");
+    if (Number.isNaN(date.getTime())) return;
+    const key = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}`;
+    const month = months.find(m => m.key === key);
+    if (month) month.count++;
+  });
+  const max = Math.max(1,...months.map(m => m.count));
+  months.forEach(month => {
+    const column = document.createElement("div"); column.className = "monthly-column";
+    const track = document.createElement("div"); track.className = "monthly-bar-track";
+    const bar = document.createElement("div"); bar.className = "monthly-bar";
+    bar.style.height = `${Math.max(3, month.count / max * 100)}%`;
+    bar.title = `${month.count} título(s)`;
+    track.appendChild(bar);
+    const value = document.createElement("strong"); value.textContent = month.count || "";
+    const label = document.createElement("span"); label.textContent = month.label;
+    column.append(track,value,label); container.appendChild(column);
+  });
+}
+
+function renderStatistics() {
+  const films = items.filter(i => i.type === "Filme").length;
+  const series = items.filter(i => i.type === "Série").length;
+  const watched = items.filter(i => ["Concluído","Concluída"].includes(i.status)).length;
+  const ratings = items.filter(i => i.rating !== "" && i.rating != null && Number.isFinite(Number(i.rating))).map(i => Number(i.rating)).filter(n => n >= 0 && n <= 10);
+  const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+  setText("statTotal", items.length);
+  setText("statFilms", films);
+  setText("statSeries", series);
+  setText("statFavorites", items.filter(i => i.favorite).length);
+  setText("statWatched", watched);
+  setText("statUnwatched", items.length - watched);
+  setText("statAverage", ratings.length ? (ratings.reduce((a,b) => a+b,0) / ratings.length).toFixed(1).replace(".", ",") : "—");
+
+  renderGenreDonut();
+  renderStatisticBars("countryStatistics", "country");
+  renderStatisticBars("statusStatistics", "status");
+  renderStatisticBars("ratingStatistics", "contentRating");
+  renderPlatformTiles();
+
+  const ratingCounts = new Map();
+  ratings.forEach(value => {
+    const key = `${Math.floor(value)} estrelas`;
+    ratingCounts.set(key,(ratingCounts.get(key)||0)+1);
+  });
+  renderStatisticValues("personalRatingStatistics", [...ratingCounts.entries()].sort((a,b)=>b[0].localeCompare(a[0],"pt-BR",{numeric:true})));
+
+  renderStatisticValues("seriesStatusStatistics", [
+    ["Em andamento", items.filter(i => i.type === "Série" && i.status === "Assistindo").length],
+    ["Finalizadas", items.filter(i => i.type === "Série" && ["Concluído","Concluída"].includes(i.status)).length],
+    ["Quero assistir", items.filter(i => i.type === "Série" && i.status === "Quero assistir").length],
+    ["Abandonadas", items.filter(i => i.type === "Série" && i.status === "Abandonado").length]
+  ]);
+  renderMonthlyChart();
+
+  const recent = items.filter(i => i.date && ["Concluído","Concluída"].includes(i.status))
+    .sort((a,b) => String(b.date).localeCompare(String(a.date))).slice(0,6);
+  const recentContainer = document.getElementById("recentWatchedStatistics");
+  if (recentContainer) {
+    recentContainer.innerHTML = "";
+    if (!recent.length) recentContainer.innerHTML = '<p class="statistics-empty">Ainda não há títulos concluídos com data registrada.</p>';
+    recent.forEach(item => {
+      const row = document.createElement("div"); row.className = "recent-statistic-item";
+      const title = document.createElement("strong"); title.textContent = item.title;
+      const date = document.createElement("span"); date.textContent = new Date(item.date + "T12:00:00").toLocaleDateString("pt-BR");
+      row.append(title,date); recentContainer.appendChild(row);
+    });
+  }
+}
+
+function renderStatisticValues(containerId, values) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = "";
+  const entries = values.filter(entry => entry && Number(entry[1]) > 0);
+  if (!entries.length) {
+    const empty = document.createElement("p");
+    empty.className = "statistics-empty";
+    empty.textContent = "Ainda não há dados suficientes para apresentar.";
+    container.appendChild(empty);
+    return;
+  }
+  const max = Math.max(...entries.map(entry => Number(entry[1])));
+  entries.forEach(([label, count]) => {
+    const row = document.createElement("div"); row.className = "statistics-row";
+    const name = document.createElement("span"); name.className = "statistics-row-label"; name.textContent = label;
+    const track = document.createElement("div"); track.className = "statistics-track";
+    const fill = document.createElement("div"); fill.className = "statistics-fill"; fill.style.width = (Number(count) / max * 100) + "%"; track.appendChild(fill);
+    const number = document.createElement("span"); number.className = "statistics-count"; number.textContent = count;
+    row.append(name, track, number); container.appendChild(row);
+  });
+}
+
 function render() {
   const search = document.getElementById("search").value.toLowerCase();
   const type = document.getElementById("typeFilter").value;
@@ -1527,17 +1986,26 @@ function render() {
   const country = document.getElementById("countryFilter").value;
   const classification = document.getElementById("ratingFilter").value;
   const matches = items.filter(i => (i.title || "").toLowerCase().includes(search) && (!type || i.type === type) && (!genre || i.genre === genre) && (!status || i.status === status) && (!country || i.country === country) && (!classification || (i.contentRating || "NI") === classification));
-  document.getElementById("total").textContent = items.length;
-  document.getElementById("totalFilms").textContent = items.filter(i => i.type === "Filme").length;
-  document.getElementById("totalSeries").textContent = items.filter(i => i.type === "Série").length;
   renderCards("watching", items.filter(i => i.status === "Assistindo"));
   renderCards("wantToWatch", items.filter(i => i.status === "Quero assistir"));
   renderCards("films", items.filter(i => i.type === "Filme"));
   renderCards("seriesCards", items.filter(i => i.type === "Série"));
   renderCards("favorites", items.filter(i => i.favorite));
   renderCards("allCards", matches);
+  if (appShell.classList.contains("topic-view")) {
+    const activeTopicTitle = document.getElementById("topicPageTitle").textContent;
+    const topicKey = {
+      "Continue assistindo": "watching",
+      "Quero assistir": "want",
+      "Filmes da minha coleção": "films",
+      "Minhas séries": "series",
+      "Meus favoritos": "favorites"
+    }[activeTopicTitle];
+    if (topicKey) openTopicView(topicKey);
+  }
   document.getElementById("empty").style.display = matches.length ? "none" : "block";
   updateCountryFilter();
+  renderStatistics();
 }
 function filterType(type) { document.getElementById("typeFilter").value = type; document.getElementById("catalogo").scrollIntoView(); render(); }
 function filterGenre(genre) { document.getElementById("genreFilter").value = genre; document.getElementById("catalogo").scrollIntoView(); render(); }
@@ -1565,6 +2033,8 @@ if (configIncomplete) {
     if (data.session) {
       currentUser = data.session.user;
       showApp(true);
+      const settingsEmail = document.getElementById("settingsEmail");
+      if (settingsEmail) settingsEmail.textContent = currentUser.email || "Conta não identificada";
       try { await loadItems(); }
       catch (loadError) { reportError("Erro ao carregar sua coleção", loadError); }
     }
@@ -1574,6 +2044,10 @@ if (configIncomplete) {
   });
 }
 </script>
+
+document.getElementById("settingsLogoutButton")?.addEventListener("click", () => {
+  document.getElementById("logoutButton")?.click();
+});
 
 </body>
 </html>
