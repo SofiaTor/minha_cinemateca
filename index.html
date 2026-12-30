@@ -684,7 +684,6 @@ footer {
   .catalog-controls select { max-width: none; }
 }
 
-
 /* AUTENTICAÇÃO E ESTADO DA CONEXÃO */
 .auth-screen {
   position: fixed;
@@ -717,7 +716,6 @@ footer {
 .connection-bar button { padding:8px 12px; border-radius:18px; background:#2D120D; color:#FFF8E6; font-weight:600; }
 .app-shell.auth-hidden, footer.auth-hidden, #modal.auth-hidden { display:none !important; }
 @media(max-width:600px) { .auth-card { padding:23px; } }
-
 
 /* CARTÕES CINEMATOGRÁFICOS */
 .cards { grid-template-columns: repeat(auto-fit, minmax(280px, 350px)); justify-content: start; align-items: stretch; gap: 22px; }
@@ -756,7 +754,6 @@ footer {
   .cards { grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); }
 }
 
-
 /* Classificação indicativa: cores de referência */
 #contentRating.rating-L, #contentRating option[value="L"] { background-color: #26963B; color: #FFFFFF; }
 #contentRating.rating-6, #contentRating option[value="6"] { background-color: #BFCFDE; color: #0B0B0B; }
@@ -786,7 +783,6 @@ footer {
 .classification-number.age-14 { background: #F36A0C; color: #FFFFFF; }
 .classification-number.age-16 { background: #E40020; color: #FFFFFF; }
 .classification-number.age-18 { background: #0B0B0B; color: #FFFFFF; }
-
 
 /* Seções de coleção em carrossel horizontal */
 .section-title {
@@ -855,9 +851,6 @@ footer {
     height: 34px;
   }
 }
-
-
-
 
 /* Menu lateral organizado em grupos */
 .sidebar nav{gap:9px;}
@@ -961,8 +954,6 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
 }
 @media(max-width:390px){.cards.catalog-grid{grid-template-columns:1fr 1fr;gap:9px}.details-fields{grid-template-columns:1fr 1fr;gap:0 10px}.editorial-poster-art{aspect-ratio:2/2.7}}
 
-
-
 /* IDENTIDADE CINEMA EDITORIAL — LOGIN E INÍCIO */
 .auth-screen{
   justify-content:flex-start;
@@ -1038,6 +1029,95 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
  .hero h1{font-size:clamp(35px,10vw,48px);}
 }
 
+/* BANNER — SEU ACERVO EM PERSPECTIVA */
+
+.statistics-editorial {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 145px;
+    padding: 25px 30px;
+    margin: 0 0 18px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #2D120D,
+        #54221F,
+        #940400
+    );
+
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(20,15,15,.10);
+}
+
+.statistics-editorial-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+}
+
+.statistics-editorial-kicker {
+    color: #D9B9A9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.statistics-editorial-copy h3 {
+    margin: 10px 0 7px;
+    color: #FFF8E6;
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3vw, 31px);
+}
+
+.statistics-editorial-copy p {
+    margin: 0;
+    color: #E0D5CE;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.statistics-editorial-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 82px;
+    height: 82px;
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255,248,230,.28);
+    border-radius: 50%;
+    color: #FFF8E6;
+}
+
+.statistics-editorial-mark span {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.statistics-editorial-mark i {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    color: #D7A59A;
+    font-style: normal;
+}
+
+@media (max-width: 700px) {
+    .statistics-editorial {
+        padding: 20px;
+    }
+
+    .statistics-editorial-mark {
+        width: 60px;
+        height: 60px;
+    }
+}
+
 </style>
 </head>
 
@@ -1067,10 +1147,10 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
       <a href="#inicio" class="active" data-view="home" title="Início" onclick="showHomeView(event)"><span class="nav-icon">⌂</span><span class="nav-label">Início</span></a>
 
       <div class="sidebar-nav-group" aria-label="Biblioteca e coleções">
-        <a href="#catalogo" data-view="library" title="Minha Coleção" onclick="showLibraryView(event)"><span class="nav-icon">▤</span><span class="nav-label">Minha Coleção</span></a>
+        <a href="#catalogo" data-view="library" title="Biblioteca" onclick="showLibraryView(event)"><span class="nav-icon">▤</span><span class="nav-label">Biblioteca</span></a>
         <a href="#topicos" data-topic="want" title="Quero assistir" onclick="openTopicView('want', event)"><span class="nav-icon">◷</span><span class="nav-label">Quero assistir</span></a>
-        <a href="#topicos" data-topic="films" title="Filmes da minha coleção" onclick="openTopicView('films', event)"><span class="nav-icon">▣</span><span class="nav-label">Filmes da minha coleção</span></a>
-        <a href="#topicos" data-topic="series" title="Minhas séries" onclick="openTopicView('series', event)"><span class="nav-icon">▤</span><span class="nav-label">Minhas séries</span></a>
+        <a href="#topicos" data-topic="films" title="Filmes" onclick="openTopicView('films', event)"><span class="nav-icon">▣</span><span class="nav-label">Filmes</span></a>
+        <a href="#topicos" data-topic="series" title="Séries" onclick="openTopicView('series', event)"><span class="nav-icon">▤</span><span class="nav-label">Séries</span></a>
         <a href="#topicos" data-topic="watching" title="Continue assistindo" onclick="openTopicView('watching', event)"><span class="nav-icon">▶</span><span class="nav-label">Continue assistindo</span></a>
         <a href="#topicos" data-topic="favorites" title="Meus favoritos" onclick="openTopicView('favorites', event)"><span class="nav-icon">♡</span><span class="nav-label">Meus favoritos</span></a>
       </div>
@@ -1140,7 +1220,7 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
 
       <section class="section" id="filmes">
         <div class="section-title">
-          <h2>Filmes da minha coleção</h2>
+          <h2>Filmes</h2>
           <a href="#topicos" onclick="openTopicView('films', event)">VER TODOS →</a>
         </div>
         <div class="cards" id="films"></div>
@@ -1148,7 +1228,7 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
 
       <section class="section" id="series">
         <div class="section-title">
-          <h2>Minhas séries</h2>
+          <h2>Séries</h2>
           <a href="#topicos" onclick="openTopicView('series', event)">VER TODAS →</a>
         </div>
         <div class="cards" id="seriesCards"></div>
@@ -1180,14 +1260,36 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
 
       <section class="section statistics-dashboard" id="estatisticas">
         <div class="statistics-heading">
-          <div>
+                    <div>
             <span class="statistics-eyebrow">✦ VISÃO GERAL DA SUA COLEÇÃO</span>
             <h2>Detalhes da sua coleção</h2>
             <p>Conheça melhor seus filmes e séries, com informações e análises da sua cinemateca.</p>
           </div>
           <button type="button" class="back-home-btn" onclick="showHomeView()">← Voltar ao início</button>
         </div>
+        
+        <!-- BANNER: SEU ACERVO EM PERSPECTIVA -->
+        <div class="statistics-editorial">
+          <div class="statistics-editorial-copy">
 
+        <span class="statistics-editorial-kicker">
+            SEU ACERVO EM PERSPECTIVA
+        </span>
+
+        <h3>Uma coleção. Muitas histórias.</h3>
+
+        <p id="statisticsEditorialInsight">
+            Você já concluiu 0 de 0 título(s) do seu acervo.
+            Continue registrando cada história assistida.
+        </p>
+
+    </div>
+
+    <div class="statistics-editorial-mark" aria-hidden="true">
+        <span>MC</span>
+        <i>✦</i>
+    </div>
+</div>
         <div class="statistics-summary">
           <article class="statistic-card stat-total"><span>◈ TOTAL DE TÍTULOS</span><strong id="statTotal">0</strong><small>Filmes e séries cadastrados</small></article>
           <article class="statistic-card"><span>▣ FILMES</span><strong id="statFilms">0</strong><small>Filmes na coleção</small></article>
@@ -1551,12 +1653,12 @@ function openTopicView(topic, event) {
       items: items.filter(item => item.status === "Quero assistir")
     },
     films: {
-      title: "Filmes da minha coleção",
+      title: "Filmes",
       description: "Todos os filmes cadastrados na sua cinemateca.",
       items: items.filter(item => item.type === "Filme")
     },
     series: {
-      title: "Minhas séries",
+      title: "Séries",
       description: "Todas as séries cadastradas na sua cinemateca.",
       items: items.filter(item => item.type === "Série")
     },
@@ -2179,8 +2281,8 @@ function render() {
     const topicKey = {
       "Continue assistindo": "watching",
       "Quero assistir": "want",
-      "Filmes da minha coleção": "films",
-      "Minhas séries": "series",
+      "Filmes": "films",
+      "Séries": "series",
       "Meus favoritos": "favorites"
     }[activeTopicTitle];
     if (topicKey) openTopicView(topicKey);
