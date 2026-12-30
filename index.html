@@ -1078,6 +1078,390 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
  .hero h1{font-size:clamp(35px,10vw,48px);}
 }
 
+
+
+/* =========================================================
+   RESPONSIVIDADE REFORÇADA — MINHA CINEMATECA
+   Ajustes específicos para tablets e celulares.
+   ========================================================= */
+
+@media (max-width: 760px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  /* A navegação lateral passa a ser uma barra inferior rolável. */
+  .sidebar {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: auto;
+    max-height: 82px;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+    gap: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    z-index: 100;
+    box-shadow: 0 -5px 22px rgba(61, 29, 34, .16);
+    scrollbar-width: none;
+  }
+
+  .sidebar::-webkit-scrollbar { display: none; }
+  .sidebar-logo, .sidebar-divider { display: none !important; }
+
+  .sidebar nav {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .sidebar-nav-group {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 4px;
+    width: auto;
+  }
+
+  .sidebar nav a {
+    flex: 0 0 76px;
+    width: 76px;
+    min-height: 58px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    border-radius: 10px;
+    font-size: 10px;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .sidebar nav a .nav-icon {
+    width: auto;
+    flex: 0 0 auto;
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  .sidebar nav a .nav-label {
+    display: block;
+    max-width: 100%;
+    font-size: 9px;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .main-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 14px 13px calc(100px + env(safe-area-inset-bottom));
+  }
+
+  header.topbar {
+    min-height: 0;
+    margin-bottom: 17px;
+    padding-bottom: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: clamp(20px, 6vw, 25px);
+    white-space: normal;
+    line-height: 1.1;
+  }
+
+  .header-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+    align-items: center;
+  }
+
+  .connection-bar {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .search {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+
+  .add-btn {
+    padding: 11px 13px;
+    font-size: 12px;
+  }
+
+  main {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero {
+    min-height: 270px;
+    margin-bottom: 17px;
+    border-radius: 17px;
+    background-position: center, 60% center;
+  }
+
+  .hero-content {
+    width: 100%;
+    padding: 25px 19px 30px;
+  }
+
+  .hero small {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  .hero h1 {
+    font-size: clamp(31px, 8.5vw, 43px);
+    overflow-wrap: anywhere;
+  }
+
+  .hero p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 24px;
+  }
+
+  .stat {
+    min-width: 0;
+    padding: 13px;
+  }
+
+  .stat span {
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  .stat strong { font-size: 23px; }
+
+  .section-title, .library-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .carousel-controls { margin-left: 0; }
+
+  .cards.catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .cards.carousel-track {
+    gap: 11px;
+    padding-bottom: 14px;
+  }
+
+  .cards.carousel-track > .card {
+    flex: 0 0 min(76vw, 290px);
+    width: min(76vw, 290px);
+  }
+
+  .card.cinematic-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .cinematic-poster {
+    height: clamp(180px, 54vw, 270px);
+  }
+
+  .editorial-poster-info { padding: 9px; }
+  .editorial-poster-info h3 { font-size: 17px; }
+  .editorial-poster-meta { font-size: 10px; }
+
+  .statistics-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .statistics-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .statistics-feature-grid,
+  .statistics-detail-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .statistics-feature-grid .statistics-panel:last-child {
+    grid-column: auto;
+  }
+
+  .statistics-panel, .statistic-card {
+    min-width: 0;
+    padding: 13px;
+  }
+
+  .statistics-editorial {
+    padding: 18px;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .statistics-editorial-copy { max-width: 100%; }
+  .statistics-editorial-copy h3 { font-size: 25px; }
+  .statistics-editorial-mark {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+  }
+
+  .genre-chart-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .journey-year-filter {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .journey-year-filter select,
+  .catalog-controls select,
+  .catalog-controls input {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .settings-panel {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .modal {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .modal-content {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding: 20px 15px;
+    border-radius: 18px 18px 12px 12px;
+  }
+
+  .details-panel {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding: 48px 16px 20px;
+  }
+
+  .details-top {
+    grid-template-columns: 95px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .details-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  input, select, textarea, button {
+    max-width: 100%;
+  }
+
+  canvas, svg, table {
+    max-width: 100%;
+  }
+
+  .statistics-panel canvas {
+    height: auto;
+  }
+
+  footer {
+    margin-top: 28px;
+    padding: 22px 10px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 420px) {
+  .main-content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .header-actions {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .cards.catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cinematic-poster {
+    height: clamp(155px, 48vw, 205px);
+  }
+
+  .editorial-poster-info h3 {
+    font-size: 15px;
+    line-height: 1.15;
+  }
+
+  .statistics-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statistic-card strong { font-size: 22px; }
+}
+
+@media (max-width: 350px) {
+  .sidebar nav a {
+    flex-basis: 68px;
+    width: 68px;
+  }
+
+  .cards.catalog-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Evita que elementos largos provoquem rolagem horizontal. */
+img, video, iframe, canvas {
+  max-width: 100%;
+}
+
 </style>
 </head>
 
@@ -1107,10 +1491,10 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
       <a href="#inicio" class="active" data-view="home" title="Início" onclick="showHomeView(event)"><span class="nav-icon">⌂</span><span class="nav-label">Início</span></a>
 
       <div class="sidebar-nav-group" aria-label="Biblioteca e coleções">
-        <a href="#catalogo" data-view="library" title="Biblioteca" onclick="showLibraryView(event)"><span class="nav-icon">▤</span><span class="nav-label">Biblioteca</span></a>
+        <a href="#catalogo" data-view="library" title="Minha Coleção" onclick="showLibraryView(event)"><span class="nav-icon">▤</span><span class="nav-label">Minha Coleção</span></a>
         <a href="#topicos" data-topic="want" title="Quero assistir" onclick="openTopicView('want', event)"><span class="nav-icon">◷</span><span class="nav-label">Quero assistir</span></a>
-        <a href="#topicos" data-topic="films" title="Filmes" onclick="openTopicView('films', event)"><span class="nav-icon">▣</span><span class="nav-label">Filmes</span></a>
-        <a href="#topicos" data-topic="series" title="Séries" onclick="openTopicView('series', event)"><span class="nav-icon">▤</span><span class="nav-label">Séries</span></a>
+        <a href="#topicos" data-topic="films" title="Filmes da minha coleção" onclick="openTopicView('films', event)"><span class="nav-icon">▣</span><span class="nav-label">Filmes da minha coleção</span></a>
+        <a href="#topicos" data-topic="series" title="Minhas séries" onclick="openTopicView('series', event)"><span class="nav-icon">▤</span><span class="nav-label">Minhas séries</span></a>
         <a href="#topicos" data-topic="watching" title="Continue assistindo" onclick="openTopicView('watching', event)"><span class="nav-icon">▶</span><span class="nav-label">Continue assistindo</span></a>
         <a href="#topicos" data-topic="favorites" title="Meus favoritos" onclick="openTopicView('favorites', event)"><span class="nav-icon">♡</span><span class="nav-label">Meus favoritos</span></a>
       </div>
@@ -1180,7 +1564,7 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
 
       <section class="section" id="filmes">
         <div class="section-title">
-          <h2>Filmes</h2>
+          <h2>Filmes da minha coleção</h2>
           <a href="#topicos" onclick="openTopicView('films', event)">VER TODOS →</a>
         </div>
         <div class="cards" id="films"></div>
@@ -1188,7 +1572,7 @@ footer{color:var(--wine);border-top:1px solid var(--border);}
 
       <section class="section" id="series">
         <div class="section-title">
-          <h2>Séries</h2>
+          <h2>Minhas séries</h2>
           <a href="#topicos" onclick="openTopicView('series', event)">VER TODAS →</a>
         </div>
         <div class="cards" id="seriesCards"></div>
@@ -1620,12 +2004,12 @@ function openTopicView(topic, event) {
       items: items.filter(item => item.status === "Quero assistir")
     },
     films: {
-      title: "Filmes",
+      title: "Filmes da minha coleção",
       description: "Todos os filmes cadastrados na sua cinemateca.",
       items: items.filter(item => item.type === "Filme")
     },
     series: {
-      title: "Séries",
+      title: "Minhas séries",
       description: "Todas as séries cadastradas na sua cinemateca.",
       items: items.filter(item => item.type === "Série")
     },
@@ -2304,8 +2688,8 @@ function render() {
     const topicKey = {
       "Continue assistindo": "watching",
       "Quero assistir": "want",
-      "Filmes": "films",
-      "séries": "series",
+      "Filmes da minha coleção": "films",
+      "Minhas séries": "series",
       "Meus favoritos": "favorites"
     }[activeTopicTitle];
     if (topicKey) openTopicView(topicKey);
